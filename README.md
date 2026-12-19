@@ -1,6 +1,6 @@
 # Gary's Advent Calendar
 
-The site at https://gary-world.com. Plain static files, hosted on GitHub Pages.
+The site at https://garys-world.com. Plain static files, hosted on GitHub Pages.
 
 - Open a door each day until Christmas; Gary brings you a gift.
 - Add `#peek` to the URL to unlock every door for previewing.
