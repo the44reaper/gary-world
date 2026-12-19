@@ -1,0 +1,25 @@
+name: crawler-check
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/crawler-check.yml']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: DNS
+        run: |
+          for t in A AAAA CNAME CAA; do echo "== $t"; dig +short garys-world.com $t; done
+          echo "== www"; dig +short www.garys-world.com
+      - name: Fetch as facebookexternalhit
+        run: |
+          UA='facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)'
+          for u in https://garys-world.com/ https://garys-world.com/robots.txt https://garys-world.com/share.jpg?v=2 http://garys-world.com/ https://www.garys-world.com/; do
+            echo "=== $u"
+            curl -4 -sS -A "$UA" -o /dev/null -D - -L --max-time 20 "$u" | grep -iE '^(HTTP|location|content-type|server|x-github)' || true
+          done
+          echo "=== no range header vs range header (robots)"
+          curl -4 -sS -A "$UA" -o /dev/null -w '%{http_code}\n' https://garys-world.com/robots.txt
+          curl -4 -sS -A "$UA" -H 'Range: bytes=0-512000' -o /dev/null -w '%{http_code}\n' https://garys-world.com/robots.txt
+          echo "=== head of page"
+          curl -4 -sS -A "$UA" https://garys-world.com/ | head -c 1500
