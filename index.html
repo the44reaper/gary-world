@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gary's Advent Calendar</title>
+<meta name="claude:search" content="An interactive advent calendar starring Gary, a tiny orange kitten in a Santa hat who brings people cute Christmas presents. Visitors tap the little doors of a snowy pink holiday house to open each day's gift up to Christmas, then say thank you to Gary. Cozy, whimsical, made for phones.">
+<meta name="description" content="Gary has been very busy. Open a door every day until Christmas and see what Gary brought you. Thank you, Gary.">
+<meta property="og:title" content="Gary's Advent Calendar">
+<meta property="og:description" content="Gary brought you something. Open today's door. Thank you, Gary 🧡">
+<meta property="og:image" content="https://gary-world.com/share.jpg">
+<meta property="og:url" content="https://gary-world.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a0a1b">
+<link rel="icon" href="gary.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#4a1626;--rasp:#b3183f;--cream:#fff6ef;--gold:#e8b04a;--snow:#fbf7f8}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--snow)}
+body{margin:0;color:var(--ink);font:17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+  background:linear-gradient(180deg,#2a0a1b 0,#5a1634 330px,#a9395e 620px,#f0a7b8 860px,var(--snow) 861px);-webkit-tap-highlight-color:transparent}
+main{max-width:520px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 12px calc(40px + env(safe-area-inset-bottom));position:relative;z-index:1}
+header{text-align:center;color:#fff}
+h1{font:800 clamp(34px,10vw,50px)/1.02 Sniglet,Fredoka,sans-serif;margin:6px 0 6px;color:#fff;text-shadow:0 3px 0 #b3183f,0 0 24px #ff9ab655}
+.sub{margin:0;font-weight:500;font-size:17px;color:#ffe3ea}
+.count{display:inline-block;margin:12px 0 0;background:#fff;color:var(--rasp);border-radius:99px;padding:6px 16px;font-weight:700;font-size:15px;box-shadow:0 4px 0 #e48aa3}
+.moon{position:absolute;right:7%;top:150px;width:46px;height:46px;border-radius:50%;box-shadow:-10px 6px 0 0 #fff1c9;rotate:-20deg;opacity:.9;pointer-events:none}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+
+/* Gary: his real photo, with a drawn Santa hat resting on top (the photo itself is never changed) */
+.gary{position:relative;display:block}
+.gary img{width:100%;display:block}
+.gary .hat{position:absolute;left:4%;top:-25%;width:58%;height:auto;aspect-ratio:130/100;rotate:-14deg;overflow:visible;filter:drop-shadow(0 3px 3px #0002)}
+
+/* ---------- the house ---------- */
+.house{position:relative;margin:22px auto 0;filter:drop-shadow(0 22px 22px #2a0a1b66)}
+.roof{position:relative;aspect-ratio:400/196;margin:0 -2%}
+.roof>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bulb{animation:tw 1.8s ease-in-out infinite}
+.smoke{position:absolute;left:74%;top:-2%;width:0;height:0}
+.smoke i{position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;opacity:0;animation:puff 4.5s ease-out infinite}
+.smoke i:nth-child(2){animation-delay:1.5s}.smoke i:nth-child(3){animation-delay:3s}
+@keyframes puff{0%{transform:translate(0,0) scale(.4);opacity:.7}100%{transform:translate(22px,-70px) scale(2.2);opacity:0}}
+.attic{position:absolute;left:40.5%;top:38%;width:19%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:0;padding:0;cursor:pointer;
+  background:radial-gradient(circle at 50% 40%,#fff2c4,#f6b96b);box-shadow:0 0 0 5px #fff6ef,0 0 0 8px #d58a9d,inset 0 4px 10px #a5582c88}
+.attic .gary{position:absolute;width:200%;left:2%;top:8%;animation:peek 6s ease-in-out infinite}
+@keyframes peek{0%,45%,65%,100%{transform:translateY(0)}55%{transform:translateY(12%)}}
+
+.wall{position:relative;margin:-1px 3.5% 0;padding:14px 4.5% 0;border-radius:0 0 6px 6px;
+  background:repeating-linear-gradient(90deg,#f6bfcc 0 26px,#eda9ba 26px 27px);box-shadow:inset 6px 0 0 #fff2ea,inset -6px 0 0 #fff2ea,inset 0 -6px 0 #e59aae}
+.sign{display:block;width:max-content;max-width:90%;margin:0 auto 12px;background:linear-gradient(#fff9f2,#f6e2d2);border-radius:12px;padding:4px 16px;font:800 clamp(14px,4.4vw,19px)/1.3 Sniglet,sans-serif;color:var(--rasp);box-shadow:0 3px 0 #d58a9d,0 6px 10px #7a1b3a33;position:relative}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,2.4vw,12px)}
+
+.door{position:relative;aspect-ratio:1/1.12;border:0;padding:0;background:none;cursor:pointer;font:inherit;perspective:1400px;-webkit-touch-callout:none}
+.cubby{position:absolute;inset:0;border-radius:10px 10px 6px 6px;overflow:hidden;
+  background:radial-gradient(circle at 50% 30%,#fff1cf 0%,#f7c27c 50%,#b96b3b 100%);box-shadow:inset 0 5px 10px #6b2a1299,inset 0 -2px 4px #fff6}
+.cubby img{position:absolute;left:12%;top:12%;width:76%;filter:drop-shadow(0 5px 4px #6b2a1266);transform:scale(.4) translateY(20%);opacity:0;transition:transform .55s .25s cubic-bezier(.2,1.6,.5,1),opacity .3s .25s}
+.door.open .cubby img{transform:none;opacity:1}
+.leaf{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.3,1.35,.5,1)}
+.leaf b{position:absolute;inset:0;border-radius:10px 10px 6px 6px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{background:var(--c);display:grid;place-items:center;
+  box-shadow:inset 0 0 0 3px #fff8,inset 0 -5px 0 #0000001f,inset 0 3px 0 #fff9,0 3px 0 #0000002a;
+  font:800 clamp(18px,6.2vw,30px)/1 Sniglet,sans-serif;color:var(--n);text-shadow:0 2px 0 #fff6}
+.front::before{content:"";position:absolute;inset:16% 14%;border-radius:7px 7px 4px 4px;box-shadow:inset 0 2px 3px #0002,inset 0 -1px 0 #fff8}
+.front::after{content:"";position:absolute;right:10%;top:52%;width:clamp(5px,1.6vw,8px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold) 50%,#9b6a1d);box-shadow:0 1px 1px #0004}
+.front s{position:absolute;left:-2px;width:5px;height:14%;border-radius:2px;background:linear-gradient(90deg,#c99a3a,#f3d38a,#c99a3a)}
+.front s:first-child{top:16%}.front s:last-of-type{bottom:16%}
+.back{transform:rotateY(180deg);background:linear-gradient(90deg,#00000022,transparent),var(--c);filter:brightness(.82)}
+.door.open .leaf{transform:rotateY(-100deg)}
+.door.today .front{animation:glow 1.6s ease-in-out infinite}
+.door.today::before{content:"Today!";position:absolute;z-index:3;left:50%;top:-12px;transform:translateX(-50%);background:var(--rasp);color:#fff;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;white-space:nowrap;animation:bob 1.2s ease-in-out infinite;box-shadow:0 2px 0 #7d0f2b}
+.door:focus-visible,.front-door:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:10px}
+@keyframes glow{0%,100%{box-shadow:inset 0 0 0 3px #fff8,0 0 0 3px #fff,0 0 12px 4px #ffd36e}50%{box-shadow:inset 0 0 0 3px #fff8,0 0 0 3px #fff,0 0 22px 9px #ffe08a}}
+@keyframes bob{50%{translate:0 -3px}}
+@keyframes wiggle{0%,100%{rotate:0deg}25%{rotate:-7deg}75%{rotate:7deg}}
+.nope{animation:wiggle .35s 2}
+
+.porch{display:flex;align-items:flex-end;justify-content:center;gap:2%;margin-top:16px}
+.porch img.tree{width:24%;filter:drop-shadow(0 6px 4px #0003)}
+.front-door{position:relative;width:36%;aspect-ratio:1/1.35;border:0;padding:0;cursor:pointer;background:none;perspective:1400px;margin-bottom:-2px}
+.front-door .frame{position:absolute;inset:-6% -8% 0;border-radius:50% 50% 0 0/34% 34% 0 0;background:#fff3ea;box-shadow:inset 0 0 0 4px #f2d4c5}
+.front-door .cubby{inset:0;border-radius:50% 50% 0 0/36% 36% 0 0}
+.front-door .cubby .gary{position:absolute;left:-30%;width:165%;bottom:4%;opacity:0;transform:translateY(30%);transition:.6s .3s cubic-bezier(.2,1.4,.5,1)}
+.front-door.open .cubby .gary{opacity:1;transform:none}
+.front-door .leaf b{border-radius:50% 50% 0 0/36% 36% 0 0}
+.front-door .front{--c:linear-gradient(160deg,#d42a52,#9e1036);text-shadow:none}
+.front-door .front::before{inset:auto 18% 10%;height:30%;border-radius:4px}
+.front-door .front::after{top:62%}
+.wreath{position:absolute;left:50%;top:22%;width:54%;aspect-ratio:1;translate:-50% 0;border-radius:50%;border:clamp(7px,2.4vw,11px) solid #2f8a4e;box-shadow:inset 0 0 0 2px #1f6b3a,0 2px 0 #1f6b3a}
+.wreath::after{content:"25";position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(14px,4.5vw,22px)/1 Sniglet,sans-serif;color:#fff}
+.wreath img{position:absolute;left:50%;bottom:-40%;width:72%;translate:-50% 0}
+.front-door.ready .front{animation:glow 1.6s ease-in-out infinite}
+.front-door.open .leaf{transform:rotateY(-98deg)}
+.front-door .back{--c:#8d0f30}
+.step{height:12px;margin:0 30%;background:#e9dde0;border-radius:0 0 6px 6px;box-shadow:0 3px 0 #d6c3c8}
+.ground{height:34px;margin:-10px -12px 0;background:radial-gradient(60% 100% at 50% 0,#fff 60%,transparent 62%),radial-gradient(40% 80% at 15% 30%,#fff 60%,transparent 62%),radial-gradient(40% 80% at 85% 30%,#fff 60%,transparent 62%)}
+
+/* Gary under the house */
+.gary-row{display:flex;align-items:center;gap:8px;margin:28px 4px 0}
+.gary-row .gary{width:52%;flex:none;filter:drop-shadow(0 10px 8px #7a1b3a33);animation:breathe 3.2s ease-in-out infinite;transform-origin:50% 100%;cursor:pointer;border:0;background:none;padding:0}
+@keyframes breathe{0%,100%{scale:1 1}50%{scale:1.02 .985}}
+.bubble{position:relative;background:#fff;border-radius:20px;padding:12px 14px;font-weight:600;font-size:16px;line-height:1.35;box-shadow:0 6px 18px -6px #7a1b3a55}
+.bubble::after{content:"";position:absolute;left:-9px;top:50%;margin-top:-10px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.thanks-total{text-align:center;margin:14px 0 0;font-size:15px;color:#7d3a4c}
+footer{text-align:center;font-size:14px;color:#8a4a5a;margin-top:22px}
+
+/* ---------- the gift sheet ---------- */
+.sheet-wrap{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:#2a0a1b88;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sheet-wrap.show{display:flex}
+.sheet{width:100%;max-width:520px;background:var(--cream);border-radius:28px 28px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));text-align:center;position:relative;animation:up .45s cubic-bezier(.2,1.3,.5,1);max-height:92vh;overflow-y:auto}
+@media(min-width:620px){.sheet-wrap{align-items:center}.sheet{border-radius:28px}}
+@keyframes up{from{transform:translateY(100%)}}
+.close{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:#f3d8dc;color:var(--ink);font-size:22px;cursor:pointer;outline-color:var(--rasp);z-index:2}
+.day-tag{font-weight:700;color:var(--rasp);font-size:15px;margin:0}
+.stage{position:relative;height:230px;margin:6px 0 4px}
+.stage .gary{position:absolute;left:50%;bottom:0;width:220px;translate:-66% 0;animation:breathe 3s ease-in-out infinite;transform-origin:50% 100%}
+.stage .gift{position:absolute;left:50%;bottom:6px;width:120px;translate:22% 0;filter:drop-shadow(0 8px 6px #0003);animation:pop .65s cubic-bezier(.2,1.6,.5,1) both}
+.stage .wrapped{position:absolute;left:50%;bottom:4px;translate:18% 0;width:130px;border:0;background:none;cursor:pointer;animation:wiggle .9s ease-in-out infinite;padding:0}
+.stage .wrapped img{width:100%;filter:drop-shadow(0 8px 6px #0003)}
+.stage.finale .gary{width:270px;translate:-50% 0}
+.stage.finale .gift{width:70px;left:auto;right:4%;bottom:auto;top:6%;translate:none}
+@keyframes pop{from{scale:0;rotate:-25deg}}
+.sheet h2{font:800 clamp(24px,7vw,32px)/1.1 Sniglet,sans-serif;margin:6px 0 6px;color:var(--ink)}
+.sheet .note{margin:0 auto 16px;max-width:36ch;color:#6b3344}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{min-height:48px;border:0;border-radius:99px;padding:0 22px;font:700 17px Fredoka,sans-serif;cursor:pointer;background:var(--rasp);color:#fff;box-shadow:0 4px 0 #7d0f2b}
+.btn:active{translate:0 3px;box-shadow:0 1px 0 #7d0f2b}
+.btn.alt{background:#fff;color:var(--rasp);box-shadow:0 4px 0 #e4b9c3}
+.hint{font-size:14px;color:#9b5a6a;margin:10px 0 0;min-height:1.4em}
+.hidden{display:none!important}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));translate:-50% 0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:16px;font-weight:600;font-size:15px;z-index:40;max-width:90vw;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.p{position:absolute;font-size:24px;will-change:transform,opacity}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,105vh,0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.snow{display:none}}
+</style>
+</head>
+<body>
+<!-- the Santa hat, drawn once and reused on every Gary -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2475e"/><stop offset=".55" stop-color="#d11a3a"/><stop offset="1" stop-color="#8e0c27"/></linearGradient>
+  <linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e3d9dd"/></linearGradient>
+  <radialGradient id="hp" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f1eaec"/><stop offset="1" stop-color="#cfc3c8"/></radialGradient>
+  <symbol id="santa" viewBox="0 0 130 100">
+    <path d="M16 74 C 18 44, 44 12, 80 10 C 102 9, 116 24, 114 46 C 106 36, 96 33, 90 40 C 94 52, 98 62, 102 72 Z" fill="url(#hr)"/>
+    <path d="M30 60 C 36 40, 56 22, 80 18 C 64 26, 48 42, 42 64 Z" fill="#fff" opacity=".22"/>
+    <path d="M8 70 q6 -8 14 -3 q6 -8 15 -3 q7 -7 15 -2 q7 -7 15 -2 q7 -6 15 -1 q8 -5 14 1 q9 0 9 10 q0 10 -10 10 q-6 6 -14 1 q-8 5 -15 0 q-8 5 -15 0 q-8 5 -15 0 q-8 4 -14 -1 q-9 2 -12 -6 q-3 -8 3 -10z" fill="url(#hf)"/>
+    <circle cx="114" cy="48" r="12" fill="url(#hp)"/>
+  </symbol>
+</defs></svg>
+
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main>
+  <div class="moon" aria-hidden="true"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <header>
+    <h1>Gary's Advent Calendar</h1>
+    <p class="sub">Gary has been very busy. Open a door each day.</p>
+    <span class="count" id="count">Loading…</span>
+  </header>
+
+  <div class="house">
+    <div class="roof">
+      <div class="smoke" aria-hidden="true"><i></i><i></i><i></i></div>
+      <svg viewBox="0 0 400 196" aria-hidden="true">
+        <defs>
+          <pattern id="sh" width="22" height="14" patternUnits="userSpaceOnUse">
+            <rect width="22" height="14" fill="#c4234c"/>
+            <path d="M0 0 Q11 16 22 0" fill="#d93a62"/><path d="M-11 7 Q0 23 11 7 M11 7 Q22 23 33 7" fill="#b51d44"/>
+          </pattern>
+          <pattern id="br" width="16" height="10" patternUnits="userSpaceOnUse">
+            <rect width="16" height="10" fill="#e0717f"/><path d="M0 9.5H16M8 0V5M0 4.5H16M0 5V10M16 5V10" stroke="#f6c9cf" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect x="282" y="28" width="38" height="96" fill="url(#br)" rx="2"/>
+        <rect x="276" y="18" width="50" height="14" rx="4" fill="#fff6ef"/>
+        <path d="M276 22 q12 -10 25 -2 q13 -8 25 2 v4 h-50z" fill="#fff"/>
+        <path d="M200 6 L394 176 Q398 188 386 188 L14 188 Q2 188 6 176 Z" fill="url(#sh)" stroke="#8d0f30" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M200 46 L346 182 L54 182 Z" fill="#f7c7d3"/>
+        <path d="M200 46 L346 182 L54 182 Z" fill="none" stroke="#fff2ea" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M200 0 C 215 12, 290 78, 398 172 q4 10 -6 10 q-8 -2 -9 -12 q-2 10 -10 8 q-6 -4 -4 -12 C 300 100, 215 30, 200 22 C 185 30, 100 100, 27 166 q2 8 -4 12 q-8 2 -10 -8 q-1 10 -9 12 q-10 0 -6 -10 C 110 78, 185 12, 200 0 Z" fill="#fff"/>
+        <path d="M14 186 Q 57 198 100 188 Q 150 198 200 188 Q 250 198 300 188 Q 343 198 386 186" fill="none" stroke="#3b2a2a" stroke-width="1.5"/>
+        <g id="bulbs"></g>
+      </svg>
+      <button class="attic" id="attic" aria-label="Gary peeking out of the attic window"><span class="gary"><img src="gary.png" alt=""><svg class="hat" viewBox="0 0 130 100"><use href="#santa"/></svg></span></button>
+    </div>
+
+    <div class="wall">
+      <span class="sign">Thank you, Gary!</span>
+      <div class="grid" id="grid" role="group" aria-label="Advent calendar doors"></div>
+      <div class="porch">
+        <img class="tree" src="gifts/evergreen_tree.png" alt="">
+        <button class="front-door" id="d25" aria-label="Christmas Day door">
+          <span class="frame"></span>
+          <span class="cubby"><span class="gary"><img src="gary.png" alt=""><svg class="hat" viewBox="0 0 130 100"><use href="#santa"/></svg></span></span>
+          <span class="leaf"><b class="front"><span class="wreath"><img src="gifts/ribbon.png" alt=""></span></b><b class="back"></b></span>
+        </button>
+        <img class="tree" src="gifts/christmas_tree.png" alt="">
+      </div>
+    </div>
+    <div class="step"></div>
+    <div class="ground"></div>
+  </div>
+
+  <div class="gary-row">
+    <button class="gary" id="garyMain" aria-label="Pet Gary"><img src="gary.png" alt="Gary, a tiny orange and white kitten in a Santa hat"><svg class="hat" viewBox="0 0 130 100"><use href="#santa"/></svg></button>
+    <div class="bubble" id="bubble">I brought you something. Tap today's door!</div>
+  </div>
+
+  <p class="thanks-total" id="thanksTotal"></p>
+  <footer>Made with love for Gary fans · gary-world.com</footer>
+</main>
+
+<div class="sheet-wrap" id="wrap" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <p class="day-tag" id="gDay"></p>
+    <div class="stage" id="stage"></div>
+    <h2 id="gTitle"></h2>
+    <p class="note" id="gNote"></p>
+    <div class="btns">
+      <button class="btn" id="thank">Thank you, Gary 🧡</button>
+      <button class="btn alt" id="share">Share</button>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+</div>
+<div class="fx" id="fx" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+// [picture in gifts/, what Gary brings, a little note]
+const GIFTS = [
+  ["socks","fuzzy Christmas socks","He picked the fuzziest ones. He also tested them by sleeping in them. They're pre-warmed."],
+  ["candy","a peppermint candy","He carried it so carefully in his little mouth. It's a bit sticky now. That's love."],
+  ["snowflake","a perfect snowflake","He caught it on his nose and ran it straight to you before it could melt."],
+  ["hot_beverage","a mug of hot cocoa","With extra marshmallows. He did not drink any. Mostly. Please ignore the whiskers on top."],
+  ["cookie","a fresh Christmas cookie","Still warm from the oven. Missing one tiny bite. Gary has crumbs on his face."],
+  ["bell","a jingle bell","So you'll always know where Gary is. Especially at 3 in the morning."],
+  ["ribbon","a fancy red bow","For your hair, or your present, or your heart. Gary tied it himself (with his mouth)."],
+  ["gloves","cozy knitted gloves","So your paws stay warm. Gary thinks everyone should have warm paws."],
+  ["lollipop","a giant swirly lollipop","It is bigger than Gary's whole head. He dragged it all the way here. Hero."],
+  ["yarn","a ball of yarn","Brand new. He only played with it a little bit. Okay, a medium bit."],
+  ["candle","a cozy little candle","It smells like cookies and fireplaces. Gary will sit very close to it and look majestic."],
+  ["cupcake","a Christmas cupcake","Frosting, sprinkles, and a cherry on top. Gary licked the frosting only once, for quality control."],
+  ["scarf","a snuggly scarf","Hand-picked by Gary, now about 10% Gary fur. Extra warm. Extra Gary."],
+  ["package","a cardboard box","Gary's favorite thing in the whole world. He is giving it to you. Do you understand how big this is?"],
+  ["teddy_bear","a teddy bear","Gary-sized and very huggable. Gary already hugged it to make sure it works."],
+  ["christmas_tree","a tiny Christmas tree","Just your size. Gary decorated it himself and only knocked it over twice."],
+  ["musical_notes","a Christmas carol","Gary will now sing \"Jingle Bells\" for you. It is entirely meows. It is beautiful."],
+  ["ice_skate","a pair of ice skates","For twirling on the frozen pond. Gary will cheer from the snowbank (cats don't skate)."],
+  ["red_paper_lantern","a glowing lantern","So on the long winter nights you never feel lost. Gary will always light the way home."],
+  ["snowman","a snowman friend","He built it himself, with a carrot nose and a tiny scarf. It's Gary-sized and he's very proud."],
+  ["crescent_moon","a piece of the moon","It's the longest night of the year, so Gary climbed up and got you a piece of the moon. He'll put it back later."],
+  ["shooting_star","a shooting star","He caught it off the roof last night. Make a wish. Gary already made his, and it was you."],
+  ["sled","a sleigh ride","One magical lap around the snowy hill. Gary is the reindeer. Please hold on tight."],
+  ["love_letter","his letter to Santa","\"Dear Santa. Everyone here has been very very good this year. Please bring them everything. Love, Gary.\""],
+  ["heart_with_ribbon","Gary","You get Gary for Christmas! The best gift of all, Santa hat included. Merry Christmas, and thank you for being here."]
+];
+// door paint: [door colour, number colour]
+const PAINT=[["#fff4ec","#c4234c"],["#ffd3dd","#a3173c"],["#e8577a","#fff"],["#cfeee0","#2f7a55"],["#ffe1b0","#b0561d"],["#f7a8bc","#7d0f2b"]];
+const FX = d => d===25 ? "finale" : d>=22 ? "stars" : d>=19 ? "snow" : d>=13 ? "sparkle" : "hearts";
+const WRAPPED = d => d>=19; // the last week comes wrapped: tap to unwrap
+const GARY = `<span class="gary"><img src="gary.png" alt="Gary in a Santa hat"><svg class="hat" viewBox="0 0 130 100"><use href="#santa"/></svg></span>`;
+const $ = id => document.getElementById(id);
+const store = {
+  get(k,f){try{const v=localStorage.getItem("gary:"+k);return v==null?f:JSON.parse(v)}catch(e){return f}},
+  set(k,v){try{localStorage.setItem("gary:"+k,JSON.stringify(v))}catch(e){}}
+};
+// the visitor's own local date
+function today(){
+  const n=new Date(), m=n.getMonth();
+  if (location.hash==="#peek") return 25;
+  if (m===11) return Math.min(n.getDate(),26);
+  if (m===0) return 26; // January: everything open
+  return 0;
+}
+let T = today();
+const opened = new Set(store.get("opened",[]));
+let thanks = store.get("thanks",0);
+
+// string lights along the eaves
+$("bulbs").innerHTML = Array.from({length:11},(_,i)=>{
+  const x=36+i*32.8, y=190+(i%2?4:0), c=["#ffd23f","#5ad1a0","#ff6b8b","#7ec8ff"][i%4];
+  return `<circle class="bulb" cx="${x}" cy="${y}" r="4.5" fill="${c}" style="animation-delay:${(i*.37)%1.8}s"/>`;
+}).join("");
+
+$("grid").innerHTML = GIFTS.slice(0,24).map((g,i)=>{
+  const [c,n]=PAINT[(i*5+Math.floor(i/4))%PAINT.length];
+  return `<button class="door" data-d="${i+1}" style="--c:${c};--n:${n}" aria-label="Door ${i+1}">
+    <span class="cubby"><img src="gifts/${g[0]}.png" alt="" loading="lazy"></span>
+    <span class="leaf"><b class="front"><s></s><s></s>${i+1}</b><b class="back"></b></span>
+  </button>`;
+}).join("");
+
+function paint(){
+  T = today();
+  document.querySelectorAll(".door").forEach(b=>{
+    const d=+b.dataset.d;
+    b.classList.toggle("open", d<T || opened.has(d));
+    b.classList.toggle("today", d===T && !opened.has(d));
+  });
+  $("d25").classList.toggle("ready", T>=25 && !opened.has(25));
+  $("d25").classList.toggle("open", T>25 || opened.has(25));
+  const left = 25 - T;
+  $("count").textContent = T===0 ? "Doors start opening December 1st" :
+    T>=26 ? "Merry Christmas! Every door is open." :
+    left===0 ? "It's Christmas! Open the front door!" :
+    left===1 ? "1 sleep until Christmas!" : `${left} sleeps until Christmas`;
+  $("bubble").textContent = T>=25 ? "Merry Christmas! Open the big front door!" :
+    T===0 ? "I'm still wrapping everything. Come back December 1st!" :
+    opened.has(T) ? "Come back tomorrow, I'm wrapping the next one!" : "I brought you something. Tap today's door!";
+  $("thanksTotal").textContent = thanks ? `You've thanked Gary ${thanks} time${thanks===1?"":"s"}. He noticed.` : "";
+}
+
+let cur=0;
+function openGift(d){
+  cur=d;
+  const [pic,title,note]=GIFTS[d-1];
+  $("gDay").textContent = d===25 ? "Christmas Day" : `December ${d}`;
+  $("gTitle").textContent = d===25 ? "Gary brings you… Gary!" : `Gary brings you ${title}`;
+  $("gNote").textContent = note;
+  $("hint").textContent = "";
+  const firstTime = !opened.has(d) && d>=T;
+  const stage=$("stage");
+  stage.className = "stage" + (d===25 ? " finale" : "");
+  stage.innerHTML = GARY;
+  const reveal=()=>{
+    stage.querySelector(".wrapped")?.remove();
+    const s=document.createElement("img"); s.className="gift"; s.src=`gifts/${pic}.png`; s.alt=title; stage.append(s);
+    $("gTitle").classList.remove("hidden"); $("gNote").classList.remove("hidden"); $("hint").textContent="";
+    burst(FX(d));
+    if (d===25){ setTimeout(()=>burst("finale"),700); setTimeout(()=>burst("finale"),1500); }
+  };
+  if (WRAPPED(d) && firstTime){
+    const w=document.createElement("button"); w.className="wrapped"; w.ariaLabel="Unwrap the present";
+    w.innerHTML=`<img src="gifts/wrapped_gift.png" alt="">`;
+    if (d===25){ stage.innerHTML=""; w.style.cssText="left:50%;translate:-50% 0;width:150px"; }
+    w.onclick=()=>{ if(d===25) stage.innerHTML=GARY; reveal(); };
+    stage.append(w);
+    $("gTitle").classList.add("hidden"); $("gNote").classList.add("hidden");
+    $("hint").textContent= d===25 ? "Something is wiggling inside… tap to unwrap!" : "Tap the present to unwrap it!";
+  } else reveal();
+  opened.add(d); store.set("opened",[...opened]);
+  $("wrap").classList.add("show"); $("wrap").ariaHidden="false";
+  paint();
+}
+function closeGift(){ $("wrap").classList.remove("show"); $("wrap").ariaHidden="true"; }
+
+function tapDoor(b,d){
+  if (d>T){
+    b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope");
+    toast(d===25 ? `That's the big one! Gary is saving it for Christmas morning. ${25-T} more sleep${25-T===1?"":"s"}.` :
+      d-T===1 ? "Gary is still wrapping this one. Come back tomorrow!" : `No peeking! Gary is still wrapping this one. Come back December ${d}.`);
+    return;
+  }
+  if (!b.classList.contains("open")){ b.classList.add("open"); b.classList.remove("today","ready"); setTimeout(()=>openGift(d),700); }
+  else openGift(d);
+}
+$("grid").addEventListener("click",e=>{ const b=e.target.closest(".door"); if(b) tapDoor(b,+b.dataset.d); });
+$("d25").onclick=e=>tapDoor(e.currentTarget,25);
+$("close").onclick=closeGift;
+$("wrap").addEventListener("click",e=>{ if(e.target===$("wrap")) closeGift(); });
+addEventListener("keydown",e=>{ if(e.key==="Escape") closeGift(); });
+
+$("thank").onclick=e=>{
+  thanks++; store.set("thanks",thanks);
+  const r=e.currentTarget.getBoundingClientRect();
+  burst("hearts", r.left+r.width/2, r.top);
+  const lines=["Gary did a happy little wiggle.","Gary says: you're welcome.","Gary is purring very loudly.","Gary blinked at you slowly. 🧡","Gary would like to bring you more things now."];
+  $("hint").textContent = lines[(thanks-1)%lines.length];
+  paint();
+};
+$("share").onclick=async()=>{
+  const data={title:"Gary's Advent Calendar",text:cur===25?"I got Gary for Christmas! Thank you, Gary 🧡":`Gary brought me ${GIFTS[cur-1][1]} today. Thank you, Gary 🧡`,url:"https://gary-world.com"};
+  try{ if(navigator.share){ await navigator.share(data); return; } }catch(e){ if(e.name==="AbortError") return; }
+  try{ await navigator.clipboard.writeText(`${data.text} ${data.url}`); toast("Link copied! Paste it anywhere."); }
+  catch(e){ toast("Share gary-world.com with a friend!"); }
+};
+const love=e=>{ const r=e.currentTarget.getBoundingClientRect(); burst("hearts", r.left+r.width/2, r.top+r.height/3, 10); };
+$("garyMain").onclick=love;
+$("attic").onclick=e=>{ love(e); toast("Gary says hi from the attic!"); };
+
+let tt;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),2800); }
+const SETS={hearts:["🧡","💗","💕"],sparkle:["✨","💫","⭐"],snow:["❄️","✨","🤍"],stars:["🌟","✨","💫","⭐","❄️"],finale:["🎉","🎊","🧡","⭐","🎄","✨","💗","🎁"]};
+function burst(kind,x,y,n){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const fx=$("fx"), set=SETS[kind]||SETS.hearts;
+  x ??= innerWidth/2; y ??= innerHeight*0.55;
+  n ??= kind==="finale" ? 60 : kind==="stars" ? 40 : 26;
+  for(let i=0;i<n;i++){
+    const p=document.createElement("span"); p.className="p"; p.textContent=set[i%set.length];
+    p.style.left=x+"px"; p.style.top=y+"px"; p.style.fontSize=(16+Math.random()*(kind==="finale"?26:16))+"px";
+    fx.append(p);
+    const a=Math.random()*Math.PI*2, v=90+Math.random()*(kind==="finale"?320:200);
+    const dx=Math.cos(a)*v, dy=Math.sin(a)*v-140;
+    p.animate([{transform:"translate(-50%,-50%) scale(.3)",opacity:1},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(1) rotate(${Math.random()*80-40}deg)`,opacity:1,offset:.45},{transform:`translate(calc(-50% + ${dx*1.2}px),calc(-50% + ${dy+260}px)) scale(.8)`,opacity:0}],{duration:1500+Math.random()*900,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=()=>p.remove();
+  }
+}
+$("snow").innerHTML=Array.from({length:30},()=>{const s=3+Math.random()*6;return `<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*18}s"></i>`}).join("");
+$("stars").innerHTML=Array.from({length:18},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*160}px;animation-delay:-${Math.random()*3}s"></i>`).join("");
+
+addEventListener("hashchange",paint);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) paint(); });
+paint();
+}
+</script>
+</body>
+</html>
