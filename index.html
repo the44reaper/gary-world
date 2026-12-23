@@ -8,7 +8,7 @@
 <meta name="description" content="Gary has been very busy. Open a door every day until Christmas and see what Gary brought you. Thank you, Gary.">
 <meta property="og:title" content="Gary has brought you an advent calendar">
 <meta property="og:description" content="Gary brought you something. Open today's door. Thank you, Gary 🧡">
-<meta property="og:image" content="https://main.dln7ykx6n7mry.amplifyapp.com/share.jpg?v=3">
+<meta property="og:image" content="https://main.dln7ykx6n7mry.amplifyapp.com/share.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Gary the kitten in a Santa hat has brought you an advent calendar">
@@ -16,10 +16,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gary has brought you an advent calendar">
 <meta name="twitter:description" content="Gary brought you something. Open today's door. Thank you, Gary 🧡">
-<meta name="twitter:image" content="https://main.dln7ykx6n7mry.amplifyapp.com/share.jpg?v=3">
+<meta name="twitter:image" content="https://main.dln7ykx6n7mry.amplifyapp.com/share.jpg?v=4">
 <meta name="twitter:image:alt" content="Gary the kitten in a Santa hat has brought you an advent calendar">
 <meta name="theme-color" content="#2a0a1b">
-<link rel="icon" href="gary.png">
+<link rel="icon" href="gary-hat.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
@@ -41,7 +41,6 @@ h1{font:800 clamp(34px,10vw,50px)/1.02 Sniglet,Fredoka,sans-serif;margin:6px 0 6
 /* Gary: his real photo, with a drawn Santa hat resting on top (the photo itself is never changed) */
 .gary{position:relative;display:block}
 .gary img{width:100%;display:block}
-.gary .hat{position:absolute;left:4%;top:-25%;width:58%;height:auto;aspect-ratio:130/100;rotate:-14deg;overflow:visible;filter:drop-shadow(0 3px 3px #0002)}
 
 /* ---------- the house ---------- */
 .house{position:relative;margin:22px auto 0;filter:drop-shadow(0 22px 22px #2a0a1b66)}
@@ -54,7 +53,7 @@ h1{font:800 clamp(34px,10vw,50px)/1.02 Sniglet,Fredoka,sans-serif;margin:6px 0 6
 @keyframes puff{0%{transform:translate(0,0) scale(.4);opacity:.7}100%{transform:translate(22px,-70px) scale(2.2);opacity:0}}
 .attic{position:absolute;left:40.5%;top:38%;width:19%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:0;padding:0;cursor:pointer;
   background:radial-gradient(circle at 50% 40%,#fff2c4,#f6b96b);box-shadow:0 0 0 5px #fff6ef,0 0 0 8px #d58a9d,inset 0 4px 10px #a5582c88}
-.attic .gary{position:absolute;width:200%;left:2%;top:8%;animation:peek 6s ease-in-out infinite}
+.attic .gary{position:absolute;width:150%;left:-8%;top:-6%;animation:peek 6s ease-in-out infinite}
 @keyframes peek{0%,45%,65%,100%{transform:translateY(0)}55%{transform:translateY(12%)}}
 
 .wall{position:relative;margin:-1px 3.5% 0;padding:14px 4.5% 0;border-radius:0 0 6px 6px;
@@ -91,8 +90,9 @@ h1{font:800 clamp(34px,10vw,50px)/1.02 Sniglet,Fredoka,sans-serif;margin:6px 0 6
 .front-door{position:relative;width:36%;aspect-ratio:1/1.35;border:0;padding:0;cursor:pointer;background:none;perspective:1400px;margin-bottom:-2px}
 .front-door .frame{position:absolute;inset:-6% -8% 0;border-radius:50% 50% 0 0/34% 34% 0 0;background:#fff3ea;box-shadow:inset 0 0 0 4px #f2d4c5}
 .front-door .cubby{inset:0;border-radius:50% 50% 0 0/36% 36% 0 0}
-.front-door .cubby .gary{position:absolute;left:-30%;width:165%;bottom:4%;opacity:0;transform:translateY(30%);transition:.6s .3s cubic-bezier(.2,1.4,.5,1)}
+.front-door .cubby .gary{position:absolute;left:-4%;width:112%;bottom:3%;opacity:0;transform:translateY(30%);transition:.6s .3s cubic-bezier(.2,1.4,.5,1)}
 .front-door.open .cubby .gary{opacity:1;transform:none}
+.front-door .cubby .gary img{position:static;width:100%;transform:none;opacity:1;transition:none}
 .front-door .leaf b{border-radius:50% 50% 0 0/36% 36% 0 0}
 .front-door .front{--c:linear-gradient(160deg,#d42a52,#9e1036);text-shadow:none}
 .front-door .front::before{inset:auto 18% 10%;height:30%;border-radius:4px}
@@ -138,6 +138,13 @@ footer{text-align:center;font-size:14px;color:#8a4a5a;margin-top:22px}
 .btn:active{translate:0 3px;box-shadow:0 1px 0 #7d0f2b}
 .btn.alt{background:#fff;color:var(--rasp);box-shadow:0 4px 0 #e4b9c3}
 .hint{font-size:14px;color:#9b5a6a;margin:10px 0 0;min-height:1.4em}
+.sheet.saving>:not(.save-panel):not(.close){display:none}
+.save-panel{padding-top:30px}
+.save-panel h3{font:800 clamp(20px,6vw,26px)/1.15 Sniglet,sans-serif;margin:0 0 6px;color:var(--ink)}
+.save-panel p{margin:0 auto 12px;max-width:34ch;color:#6b3344;font-size:15px;line-height:1.35}
+.save-panel .card{display:block;width:min(260px,70vw);aspect-ratio:1;margin:0 auto 14px;border-radius:18px;background:#fff;box-shadow:0 10px 24px -10px #7a1b3a66;-webkit-touch-callout:default;user-select:auto}
+.save-panel .small{font-size:13px;color:#9b5a6a;margin:10px auto 0}
+.linkish{border:0;background:none;color:var(--rasp);font:600 15px Fredoka,sans-serif;text-decoration:underline;cursor:pointer;margin-top:8px;min-height:40px}
 .hidden{display:none!important}
 
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));translate:-50% 0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:16px;font-weight:600;font-size:15px;z-index:40;max-width:90vw;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
@@ -156,12 +163,6 @@ footer{text-align:center;font-size:14px;color:#8a4a5a;margin-top:22px}
   <linearGradient id="hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2475e"/><stop offset=".55" stop-color="#d11a3a"/><stop offset="1" stop-color="#8e0c27"/></linearGradient>
   <linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e3d9dd"/></linearGradient>
   <radialGradient id="hp" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f1eaec"/><stop offset="1" stop-color="#cfc3c8"/></radialGradient>
-  <symbol id="santa" viewBox="0 0 130 100">
-    <path d="M16 74 C 18 44, 44 12, 80 10 C 102 9, 116 24, 114 46 C 106 36, 96 33, 90 40 C 94 52, 98 62, 102 72 Z" fill="url(#hr)"/>
-    <path d="M30 60 C 36 40, 56 22, 80 18 C 64 26, 48 42, 42 64 Z" fill="#fff" opacity=".22"/>
-    <path d="M8 70 q6 -8 14 -3 q6 -8 15 -3 q7 -7 15 -2 q7 -7 15 -2 q7 -6 15 -1 q8 -5 14 1 q9 0 9 10 q0 10 -10 10 q-6 6 -14 1 q-8 5 -15 0 q-8 5 -15 0 q-8 5 -15 0 q-8 4 -14 -1 q-9 2 -12 -6 q-3 -8 3 -10z" fill="url(#hf)"/>
-    <circle cx="114" cy="48" r="12" fill="url(#hp)"/>
-  </symbol>
 </defs></svg>
 
 <div class="snow" id="snow" aria-hidden="true"></div>
@@ -197,7 +198,7 @@ footer{text-align:center;font-size:14px;color:#8a4a5a;margin-top:22px}
         <path d="M14 186 Q 57 198 100 188 Q 150 198 200 188 Q 250 198 300 188 Q 343 198 386 186" fill="none" stroke="#3b2a2a" stroke-width="1.5"/>
         <g id="bulbs"></g>
       </svg>
-      <button class="attic" id="attic" aria-label="Gary peeking out of the attic window"><span class="gary"><img src="gary.png" alt=""><svg class="hat" viewBox="0 0 130 100"><use href="#santa"/></svg></span></button>
+      <button class="attic" id="attic" aria-label="Gary peeking out of the attic window"><span class="gary"><img src="gary-hat.png" alt=""></span></button>
     </div>
 
     <div class="wall">
@@ -207,7 +208,7 @@ footer{text-align:center;font-size:14px;color:#8a4a5a;margin-top:22px}
         <img class="tree" src="gifts/evergreen_tree.png" alt="">
         <button class="front-door" id="d25" aria-label="Christmas Day door">
           <span class="frame"></span>
-          <span class="cubby"><span class="gary"><img src="gary.png" alt=""><svg class="hat" viewBox="0 0 130 100"><use href="#santa"/></svg></span></span>
+          <span class="cubby"><span class="gary"><img src="gary-hat.png" alt=""></span></span>
           <span class="leaf"><b class="front"><span class="wreath"><img src="gifts/ribbon.png" alt=""></span></b><b class="back"></b></span>
         </button>
         <img class="tree" src="gifts/christmas_tree.png" alt="">
@@ -218,7 +219,7 @@ footer{text-align:center;font-size:14px;color:#8a4a5a;margin-top:22px}
   </div>
 
   <div class="gary-row">
-    <button class="gary" id="garyMain" aria-label="Pet Gary"><img src="gary.png" alt="Gary, a tiny orange and white kitten in a Santa hat"><svg class="hat" viewBox="0 0 130 100"><use href="#santa"/></svg></button>
+    <button class="gary" id="garyMain" aria-label="Pet Gary"><img src="gary-hat.png" alt="Gary, a tiny orange and white kitten in a Santa hat"></button>
     <div class="bubble" id="bubble">I brought you something. Tap today's door!</div>
   </div>
 
@@ -238,6 +239,17 @@ footer{text-align:center;font-size:14px;color:#8a4a5a;margin-top:22px}
       <button class="btn alt" id="share">Share</button>
     </div>
     <p class="hint" id="hint"></p>
+    <div class="save-panel hidden" id="savePanel">
+      <h3>Save your thank-you picture</h3>
+      <p>Save it to your phone, then go back to the post and comment your thank you, Gary 🧡</p>
+      <img class="card" id="card" alt="Thank you, Gary picture">
+      <div class="btns">
+        <button class="btn" id="saveImg">Save image</button>
+        <button class="btn alt" id="shareLink">Share link</button>
+      </div>
+      <p class="small">Or press and hold the picture and tap Save.</p>
+      <button class="linkish" id="back">Back to my present</button>
+    </div>
   </div>
 </div>
 <div class="fx" id="fx" aria-hidden="true"></div>
@@ -277,7 +289,7 @@ const GIFTS = [
 const PAINT=[["#fff4ec","#c4234c"],["#ffd3dd","#a3173c"],["#e8577a","#fff"],["#cfeee0","#2f7a55"],["#ffe1b0","#b0561d"],["#f7a8bc","#7d0f2b"]];
 const FX = d => d===25 ? "finale" : d>=22 ? "stars" : d>=19 ? "snow" : d>=13 ? "sparkle" : "hearts";
 const WRAPPED = d => d>=19; // the last week comes wrapped: tap to unwrap
-const GARY = `<span class="gary"><img src="gary.png" alt="Gary in a Santa hat"><svg class="hat" viewBox="0 0 130 100"><use href="#santa"/></svg></span>`;
+const GARY = `<span class="gary"><img src="gary-hat.png" alt="Gary in a Santa hat"></span>`;
 const $ = id => document.getElementById(id);
 const store = {
   get(k,f){try{const v=localStorage.getItem("gary:"+k);return v==null?f:JSON.parse(v)}catch(e){return f}},
@@ -331,7 +343,7 @@ function paint(){
 
 let cur=0;
 function openGift(d){
-  cur=d;
+  cur=d; showSave(false);
   const [pic,title,note]=GIFTS[d-1];
   $("gDay").textContent = d===25 ? "Christmas Day" : `December ${d}`;
   $("gTitle").textContent = d===25 ? "Gary brings you… Gary!" : `Gary brings you ${title}`;
@@ -387,7 +399,64 @@ $("thank").onclick=e=>{
   $("hint").textContent = lines[(thanks-1)%lines.length];
   paint();
 };
+// ---- share: a thank-you picture people can save, plus the link ----
+function showSave(on){
+  const sh=document.querySelector(".sheet");
+  sh.classList.toggle("saving",on); $("savePanel").classList.toggle("hidden",!on); sh.scrollTop=0;
+}
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src;});
+function flake(c,x,y,r){
+  c.save(); c.translate(x,y); c.strokeStyle="#e3e6ee"; c.lineWidth=r/6; c.lineCap="round";
+  for(let k=0;k<6;k++){ c.rotate(Math.PI/3); c.beginPath(); c.moveTo(0,0); c.lineTo(0,-r);
+    c.moveTo(0,-r*.55); c.lineTo(r*.25,-r*.8); c.moveTo(0,-r*.55); c.lineTo(-r*.25,-r*.8); c.stroke(); }
+  c.restore();
+}
+function lines(c,text,max){
+  const out=[]; let line="";
+  for(const w of text.split(" ")){ const t=line?line+" "+w:w; if(c.measureText(t).width>max&&line){out.push(line);line=w;} else line=t; }
+  out.push(line); return out;
+}
+let cardFor=0, cardBlob=null;
+async function makeCard(d){
+  if(cardFor===d && cardBlob) return;
+  const S=1080, cv=document.createElement("canvas"); cv.width=cv.height=S;
+  const c=cv.getContext("2d");
+  c.fillStyle="#fff"; c.fillRect(0,0,S,S);
+  [[70,420,34],[1010,420,30],[120,1000,30],[990,640,26],[1010,990,32]].forEach(f=>flake(c,...f));
+  const font="Helvetica Neue, Helvetica, Arial, sans-serif";
+  c.fillStyle="#111"; c.textAlign="center"; c.textBaseline="top";
+  c.font=`400 110px ${font}`; c.fillText("thank you gary",S/2,58);
+  const what = d===25 ? "i got gary for christmas" : `he brought me ${GIFTS[d-1][1].toLowerCase()}`;
+  c.font=`400 56px ${font}`;
+  lines(c,what,1000).forEach((l,i)=>c.fillText(l,S/2,200+i*68));
+  const [g,gift]=await Promise.all([loadImg("gary-hat.png"),loadImg(`gifts/${GIFTS[d-1][0]}.png`)]);
+  const gw=d===25?700:620, gh=gw*g.height/g.width;
+  const gx=d===25?(S-gw)/2:40, gy=S-80-gh;
+  c.drawImage(g,gx,gy,gw,gh);
+  if(d!==25){ const s=330; c.drawImage(gift,S-s-50,S-110-s,s,s); }
+  else { const s=200; c.drawImage(gift,S-s-120,380,s,s); }
+  c.fillStyle="#9a9a9a"; c.font=`400 34px ${font}`; c.textBaseline="alphabetic"; c.fillText("garys-world.com",S/2,S-30);
+  cardBlob=await new Promise(r=>cv.toBlob(r,"image/png"));
+  cardFor=d;
+  $("card").src=cv.toDataURL("image/png");
+}
 $("share").onclick=async()=>{
+  showSave(true);
+  try{ if(document.fonts) await document.fonts.ready; await makeCard(cur); }
+  catch(e){ toast("Couldn't make the picture. Try Share link instead."); }
+};
+$("back").onclick=()=>showSave(false);
+$("saveImg").onclick=async()=>{
+  try{ await makeCard(cur); }catch(e){ return; }
+  const name=cur===25?"gary-for-christmas.png":`thank-you-gary-dec-${cur}.png`;
+  const file=new File([cardBlob],name,{type:"image/png"});
+  try{
+    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file]}); toast("Now go back to the post and comment your thank you, Gary!"); return; }
+  }catch(e){ if(e.name==="AbortError") return; }
+  const a=document.createElement("a"); a.href=$("card").src; a.download=name; document.body.append(a); a.click(); a.remove();
+  toast("If it didn't save, press and hold the picture and tap Save.");
+};
+$("shareLink").onclick=async()=>{
   const data={title:"Gary's Advent Calendar",text:cur===25?"I got Gary for Christmas! Thank you, Gary 🧡":`Gary brought me ${GIFTS[cur-1][1]} today. Thank you, Gary 🧡`,url:"https://garys-world.com"};
   try{ if(navigator.share){ await navigator.share(data); return; } }catch(e){ if(e.name==="AbortError") return; }
   try{ await navigator.clipboard.writeText(`${data.text} ${data.url}`); toast("Link copied! Paste it anywhere."); }
